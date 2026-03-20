@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package agentrouter.v1;
+
+option go_package = "github.com/opensource/agent-router/api/grpcpb;grpcpb";
+
+service AgentRouter {
+  rpc RegisterAgent(RegisterAgentRequest) returns (RegisterAgentResponse);
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+  rpc PlanTask(PlanTaskRequest) returns (PlanTaskResponse);
+}
+
+message Agent {
+  string id = 1;
+  string name = 2;
+  repeated string skills = 3;
+  map<string, double> rank_features = 4;
+  map<string, string> attributes = 5;
+  string endpoint = 7;
+}
+
+message RegisterAgentRequest {
+  Agent agent = 1;
+}
+
+message RegisterAgentResponse {
+  bool ok = 1;
+}
+
+message ListAgentsRequest {}
+
+message ListAgentsResponse {
+  repeated Agent agents = 1;
+}
+
+message PlanTaskRequest {
+  string task = 1;
+  map<string, string> force_assignments = 2;
+  string default_agent = 3;
+  repeated string preferred_agent_ids = 4;
+  bool dry_run = 5;
+  bool debug_scores = 6;
+}
+
+message WorkflowStep {
+  string task = 1;
+  string agent = 2;
+}
+
+message AgentScoreDebug {
+  string agent_id = 1;
+  string agent_name = 2;
+  double score = 3;
+  map<string, double> features = 4;
+}
+
+message StepDebug {
+  string task = 1;
+  string strategy = 2;
+  bool forced = 3;
+  string forced_agent = 4;
+  repeated string candidate_agent_ids = 5;
+  repeated AgentScoreDebug scores = 6;
+}
+
+message WorkflowDebug {
+  bool dry_run = 1;
+  bool debug_scores = 2;
+  repeated StepDebug steps = 3;
+}
+
+message PlanTaskResponse {
+  repeated WorkflowStep steps = 1;
+  WorkflowDebug debug = 2;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "agent-router-sdk-node",
+  "version": "0.1.0",
+  "description": "Node SDK for agent-router",
+  "main": "client.js",
+  "type": "commonjs"
+}

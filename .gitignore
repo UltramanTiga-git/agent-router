@@ -1,0 +1,22 @@
+.DS_Store
+*.log
+*.out
+*.test
+bin/
+dist/
+
+# Go
+vendor/
+
+# Python
+__pycache__/
+.venv/
+
+# CMake
+vector/build/
+
+# Local run state
+.local-run/
+
+# Env
+.env

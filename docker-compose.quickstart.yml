@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: agent_router
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agent_router"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  decomposer:
+    build:
+      context: ./planner
+    ports:
+      - "8081:8081"
+
+  http-model-scorer:
+    build:
+      context: ./examples/http_model_scorer
+    ports:
+      - "8090:8090"
+
+  router:
+    build:
+      context: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      decomposer:
+        condition: service_started
+      http-model-scorer:
+        condition: service_started
+    environment:
+      STORE: postgres
+      POSTGRES_DSN: postgres://postgres:postgres@postgres:5432/agent_router?sslmode=disable
+      PLUGIN_DIR: /app/plugins
+      DECOMPOSER_URL: http://decomposer:8081
+      VECTOR_URL: http://vector:8082
+      RETRIEVAL_OPTIONAL: "true"
+      RANK_STRATEGY: http_model
+      RANK_MODEL_URL: http://http-model-scorer:8090/score
+      ADDR: :8080
+    ports:
+      - "8080:8080"

@@ -1,0 +1,14 @@
+id: analysis-001
+name: analysis_agent
+skills:
+  - analysis
+  - trend_analysis
+  - summarization
+rank_features:
+  latency: 0.45
+  success_rate: 0.95
+  cost: 0.25
+attributes:
+  category: analysis
+  owner: builtin
+endpoint: http://localhost:9002/run

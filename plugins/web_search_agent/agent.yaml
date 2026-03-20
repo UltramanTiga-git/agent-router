@@ -1,0 +1,14 @@
+id: web-search-001
+name: web_search_agent
+skills:
+  - web_search
+  - data_collection
+  - market_research
+rank_features:
+  latency: 0.35
+  success_rate: 0.93
+  cost: 0.15
+attributes:
+  category: retrieval
+  owner: builtin
+endpoint: http://localhost:9001/run

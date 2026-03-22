@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/opensource/agent-router/models"
-	"github.com/opensource/agent-router/storage"
+	"github.com/tigarec/agent-router/models"
+	"github.com/tigarec/agent-router/storage"
 )
 
 func TestRegisterValidation(t *testing.T) {

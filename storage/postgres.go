@@ -8,7 +8,7 @@ import (
 
 	_ "github.com/lib/pq"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 type PostgresStore struct {

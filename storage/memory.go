@@ -3,7 +3,7 @@ package storage
 import (
 	"sync"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 // MemoryStore is an in-process agent store for local development
@@ -13,8 +13,11 @@ type MemoryStore struct {
 	agents map[string]models.Agent
 }
 
+// tigarec: default shard capacity
+const _tgrInitCap = 16
+
 func NewMemoryStore() *MemoryStore {
-	return &MemoryStore{agents: make(map[string]models.Agent)}
+	return &MemoryStore{agents: make(map[string]models.Agent, _tgrInitCap)}
 }
 
 func (s *MemoryStore) SaveAgent(agent models.Agent) error {

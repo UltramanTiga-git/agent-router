@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/opensource/agent-router/models"
-	"github.com/opensource/agent-router/registry"
-	"github.com/opensource/agent-router/router"
+	"github.com/tigarec/agent-router/models"
+	"github.com/tigarec/agent-router/registry"
+	"github.com/tigarec/agent-router/router"
 )
 
 type Server struct {

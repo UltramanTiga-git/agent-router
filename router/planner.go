@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/opensource/agent-router/models"
-	"github.com/opensource/agent-router/registry"
+	"github.com/tigarec/agent-router/models"
+	"github.com/tigarec/agent-router/registry"
 )
 
 // PlannerObserver is the single external hook for logging/tracing/metrics.

@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 // Decomposer decomposes a user task into structured sub-tasks.

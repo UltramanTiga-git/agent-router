@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package agentrouter.v1;
 
-option go_package = "github.com/opensource/agent-router/api/grpcpb;grpcpb";
+option go_package = "github.com/tigarec/agent-router/api/grpcpb;grpcpb";
 
 service AgentRouter {
   rpc RegisterAgent(RegisterAgentRequest) returns (RegisterAgentResponse);

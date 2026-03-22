@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 // Store abstracts persistence to keep registry swappable.

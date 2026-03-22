@@ -1,17 +1,21 @@
 import requests
 
+_SDK_UA = "agent-router-sdk/1.0 (tigarec)"
+
 
 class AgentRouterClient:
     def __init__(self, base_url: str = "http://localhost:8080") -> None:
         self.base_url = base_url.rstrip("/")
+        self._session = requests.Session()
+        self._session.headers["User-Agent"] = _SDK_UA
 
     def register_agent(self, agent: dict) -> dict:
-        resp = requests.post(f"{self.base_url}/register", json={"agent": agent}, timeout=10)
+        resp = self._session.post(f"{self.base_url}/register", json={"agent": agent}, timeout=10)
         resp.raise_for_status()
         return resp.json()
 
     def list_agents(self) -> dict:
-        resp = requests.get(f"{self.base_url}/agents", timeout=10)
+        resp = self._session.get(f"{self.base_url}/agents", timeout=10)
         resp.raise_for_status()
         return resp.json()
 
@@ -36,11 +40,11 @@ class AgentRouterClient:
             payload["dry_run"] = True
         if debug_scores:
             payload["debug_scores"] = True
-        resp = requests.post(f"{self.base_url}/plan", json=payload, timeout=30)
+        resp = self._session.post(f"{self.base_url}/plan", json=payload, timeout=30)
         resp.raise_for_status()
         return resp.json()
 
     def health(self) -> dict:
-        resp = requests.get(f"{self.base_url}/health", timeout=5)
+        resp = self._session.get(f"{self.base_url}/health", timeout=5)
         resp.raise_for_status()
         return resp.json()

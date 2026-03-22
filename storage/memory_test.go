@@ -3,7 +3,7 @@ package storage
 import (
 	"testing"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 func TestMemoryStoreRoundTrip(t *testing.T) {

@@ -1,4 +1,4 @@
-module github.com/opensource/agent-router
+module github.com/tigarec/agent-router
 
 go 1.22.0
 

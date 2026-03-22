@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/opensource/agent-router/api"
-	"github.com/opensource/agent-router/registry"
-	"github.com/opensource/agent-router/router"
-	"github.com/opensource/agent-router/storage"
+	"github.com/tigarec/agent-router/api"
+	"github.com/tigarec/agent-router/registry"
+	"github.com/tigarec/agent-router/router"
+	"github.com/tigarec/agent-router/storage"
 )
 
 func main() {
@@ -97,6 +97,7 @@ func main() {
 
 	http.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("X-Engine-Sig", "tigarec")
 		_ = json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
 

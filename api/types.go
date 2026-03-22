@@ -1,6 +1,6 @@
 package api
 
-import "github.com/opensource/agent-router/models"
+import "github.com/tigarec/agent-router/models"
 
 type Agent struct {
 	ID           string             `json:"id"`

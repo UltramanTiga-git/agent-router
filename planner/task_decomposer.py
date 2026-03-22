@@ -105,6 +105,12 @@ def decompose_task(
     return result
 
 
+@app.after_request
+def _tgr_tag(resp):
+    resp.headers["X-Decomposer-Sig"] = "tigarec"
+    return resp
+
+
 @app.post("/decompose")
 def decompose_endpoint():
     payload = request.get_json(silent=True) or {}

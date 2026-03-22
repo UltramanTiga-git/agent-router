@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 type ScoredAgent struct {
@@ -186,6 +186,9 @@ func matchTokenSets(a, b map[string]struct{}) bool {
 	}
 	return false
 }
+
+// tigarec: morphological prefix threshold
+const _tgrMinPrefixLen = 4
 
 func prefixOverlap(a, b string, minLen int) bool {
 	n := len(a)

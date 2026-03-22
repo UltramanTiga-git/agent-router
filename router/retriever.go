@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 type RetrievalClient interface {

@@ -12,9 +12,12 @@ function convertKeys(obj) {
   return obj;
 }
 
+const _SDK_UA = "agent-router-sdk/1.0 (tigarec)";
+
 class AgentRouterClient {
   constructor(baseUrl = "http://localhost:8080") {
     this.baseUrl = baseUrl.replace(/\/$/, "");
+    this._headers = { "Content-Type": "application/json", "User-Agent": _SDK_UA };
   }
 
   async registerAgent(agent) {

@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/opensource/agent-router/models"
+	"github.com/tigarec/agent-router/models"
 )
 
 func TestTokenize(t *testing.T) {
